@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>fokus</title>
   </head>
-  <body class="page">
+  <body class="page" data-mode="1">
     <a href="#main-content" class="skip-link">
       Pular para o conteúdo principal
     </a>
@@ -24,11 +24,14 @@
             >mergulhe no que importa</strong
           >
         </h2>
-        <img src="/mode-1.png" alt="" />
+        <div class="banner__image">
+          <img src="/mode-1.png" alt="" />
+        </div>
       </section>
       <section aria-label="Timer" class="timer-card">
         <div role="tablist" aria-label="tipo de timer" class="timer-card__tabs">
           <button
+            data-mode="1"
             class="timer-card__tab timer-card__tab--active"
             type="button"
             role="tab"
@@ -37,6 +40,7 @@
             Foco
           </button>
           <button
+            data-mode="2"
             class="timer-card__tab"
             type="button"
             role="tab"
@@ -45,6 +49,7 @@
             Descanso curto
           </button>
           <button
+            data-mode="3"
             class="timer-card__tab"
             type="button"
             role="tab"
@@ -66,7 +71,7 @@
         <label for="toogle-music" class="music-toggle">
           <input
             type="checkbox"
-            id="toogle-music"
+            id="toggle-music"
             class="music-toggle__input"
           />Música
         </label>
@@ -75,5 +80,6 @@
         </form>
       </section>
     </main>
+    <script type="module" src="src/main.js"></script>
   </body>
 </html>

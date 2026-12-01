@@ -1,1 +1,3 @@
-import "../src/style.css";
+import "./style.css";
+import "./scripts/sounds.js";
+import "./scripts/pomodoro.js";
