@@ -11,19 +11,38 @@ const context = {
 const timerDisplay = document.querySelector(".timer-card__time");
 const timerForm = document.querySelector(".timer-card__form");
 
-const timerButtonIcon = document.querySelector(".timer-card__time .icon");
+const timerButtonIcon = document.querySelector(".timer-card__form .icon");
+const timerButton = document.querySelector(".button");
+
+timerForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  let isRunning = timerButtonIcon.classList.contains("icon--pause");
+
+  if (isRunning) {
+    timerButtonIcon.classList.remove("icon--pause");
+    timerButtonIcon.classList.add("icon--play");
+
+    timerButton.lastChild.textContent = "Iniciar";
+  } else {
+    timerButtonIcon.classList.remove("icon--play");
+    timerButtonIcon.classList.add("icon--pause");
+
+    timerButton.lastChild.textContent = "Pausar";
+  }
+});
 
 function formatTimer(seconds) {
   const date = new Date(seconds * 1000);
+
   return date.toLocaleTimeString("pt-BR", {
-    mitute: "2-digit",
+    minute: "2-digit",
     second: "2-digit",
     timeZone: "UTC",
   });
 }
 
-function resetTimer(mode) {
+export function resetTimer(mode) {
   const seconds = context[mode];
+  timerDisplay.textContent = formatTimer(seconds);
 }
-
-timerDisplay.textContent = formatTimer(FOCUS_TIME);
